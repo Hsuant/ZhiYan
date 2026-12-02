@@ -4,22 +4,25 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "zhiyan"
-version = "0.1.0"
-description = "ZhiYan modular application foundation"
+version = "0.3.0"
+description = "ZhiYan personalized learning planning platform"
 readme = "README.md"
 requires-python = ">=3.11,<3.13"
 license = "CC-BY-NC-4.0"
-license-files = ["LICENSE"]
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
 dependencies = [
+  "alembic>=1.13,<2.0",
   "fastapi>=0.115,<1.0",
+  "httpx>=0.27,<1.0",
   "pydantic>=2.9,<3.0",
   "pydantic-settings>=2.5,<3.0",
+  "psycopg[binary]>=3.2,<4.0",
+  "sqlalchemy>=2.0,<3.0",
   "uvicorn>=0.30,<1.0",
 ]
 
 [project.optional-dependencies]
 dev = [
-  "httpx>=0.27,<1.0",
   "mypy>=1.13,<2.0",
   "pytest>=8.3,<10.0",
   "ruff>=0.8,<1.0",
@@ -27,6 +30,9 @@ dev = [
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+"zhiyan.web" = ["static/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -40,6 +46,11 @@ src = ["src", "tests"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+# Chinese user-facing copy intentionally uses full-width punctuation.
+ignore = ["RUF001"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/zhiyan/modules/*/api/router.py" = ["B008"]
 
 [tool.ruff.format]
 quote-style = "double"

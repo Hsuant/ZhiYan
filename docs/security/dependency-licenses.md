@@ -20,12 +20,25 @@ that ZhiYan declares `License-Expression: CC-BY-NC-4.0` and includes
 | Pydantic | Runtime validation | MIT |
 | Pydantic Settings | Runtime configuration | MIT |
 | Uvicorn | Runtime ASGI server | BSD-3-Clause |
+| SQLAlchemy | Runtime persistence mapping and transactions | MIT |
+| Alembic | Runtime migration tooling | MIT |
+| psycopg | PostgreSQL driver | LGPL-3.0-only |
+| psycopg-binary | PostgreSQL binary driver package | LGPL-3.0-only |
+| Mako | Alembic template dependency | MIT |
+| Lucide | Vendored icon path data in the Web shell | ISC |
 | HTTPX | Test client transport | BSD-3-Clause |
 | pytest | Tests | MIT |
 | mypy | Static type checking | MIT |
 | Ruff | Formatting and linting | MIT |
 
-No direct dependency declares a copyleft license.
+`psycopg` and `psycopg-binary` declare LGPL-3.0-only. They are used as separate
+installed libraries rather than copied into ZhiYan source. Distribution must
+preserve their license notices and provide the rights required by LGPL terms.
+
+Lucide icon path data is embedded in the HTML rather than installed as a runtime
+package. Its copyright and ISC notice are preserved in
+[THIRD_PARTY_NOTICES.md](../../THIRD_PARTY_NOTICES.md) and included as package
+license metadata.
 
 ## Compatibility Boundary
 

@@ -20,6 +20,10 @@
 .\scripts\dev.ps1
 ```
 
+The development script runs `alembic upgrade head` before Uvicorn. The default
+database is a local SQLite file for convenience; production requires
+PostgreSQL.
+
 Or directly:
 
 ```powershell
@@ -32,6 +36,8 @@ Or directly:
 Invoke-RestMethod http://127.0.0.1:8000/health/live
 Invoke-RestMethod http://127.0.0.1:8000/health/ready
 ```
+
+Open `http://127.0.0.1:8000/app/`.
 
 ## Configuration
 
@@ -46,6 +52,8 @@ Copy `.env.example` to `.env` for local overrides. Never commit `.env`.
 ## Limitations
 
 - Docker is not required.
-- No database is required.
-- No frontend is present.
+- PostgreSQL is required for production, but the local default uses SQLite.
+- The P0 Web client is server-hosted and has no separate Node build.
 - No external AI provider is called.
+- Email delivery, object storage, backup automation, and production monitoring
+  are not implemented.
