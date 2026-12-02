@@ -20,6 +20,7 @@ Status: Phase 1 baseline.
 | PRD-002 | Reference-project business models and UI structures must not be adopted without a ZhiYan requirement. |
 | PRD-003 | Unconfirmed ideas must be documented as assumptions, not implemented as business features. |
 | PRD-004 | Third-party code and assets may only be used after license and notice review. |
+| PRD-005 | ZhiYan is licensed under CC BY-NC 4.0; commercial use requires prior written permission. |
 
 ### Engineering Foundation
 
@@ -49,7 +50,7 @@ Status: Phase 1 baseline.
 | REQ-Q07 | What deployment environment and availability target are required? |
 | REQ-Q08 | Are external AI or paid services allowed, and under what cost constraints? |
 | REQ-Q09 | Which jurisdictions and languages must be supported? |
-| REQ-Q10 | What distribution license and commercial model apply? |
+| REQ-Q10 | What commercial model and licensing exceptions apply beyond the current noncommercial license? |
 
 ## 4. Medium-Priority Candidate Requirements
 

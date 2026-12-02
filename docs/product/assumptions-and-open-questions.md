@@ -23,7 +23,8 @@ method.
 | OQ-011 | What data sensitivity and compliance rules apply? | No sensitive data should be collected until reviewed. | Domain is unknown. | Affects storage, logs, retention, encryption, access, and vendor use. | No. | Complete a data classification and compliance review. |
 | OQ-012 | What plugin trust model is acceptable? | Define contracts only; do not load third-party code. | Dynamic code introduces major security and support risk. | Determines sandboxing, signing, permissions, packaging, and isolation. | No. | Define extension use cases and threat model. |
 | OQ-013 | Which languages must the product support? | API codes are language-neutral; UI language is unconfirmed. | No market or user locale supplied. | Affects content model, translation workflow, and UI architecture. | No. | Confirm launch markets and localization requirements. |
-| OQ-014 | What license and commercial model apply? | No redistribution license approved. | No owner decision supplied. | Affects dependency licensing, contribution policy, and distribution. | Yes for public release only. | Product owner and legal review. |
+| OQ-014 | What commercial model and licensing exceptions apply? | CC BY-NC 4.0 is selected; commercial use requires written permission. | The project owner added `LICENSE` in commit `d5d6514`. | Affects contribution policy, commercial use, and distribution. | No for engineering; yes for public release. | Confirm the commercial model and any dual-license policy. |
+| OQ-015 | Are copyright and attribution identities consistent? | Unresolved because `LICENSE` names `Hsuant` as copyright holder and `ZhangYao Xiang` in the attribution clause. | The current license file contains both names. | An inconsistent notice can make public redistribution legally ambiguous. | Yes for public release only. | Project owner and legal review; use the official CC BY-NC 4.0 legal text with one confirmed identity. |
 
 ## 3. Phase 1 Assumptions
 

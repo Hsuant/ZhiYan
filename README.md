@@ -64,9 +64,12 @@ Run all quality checks:
 - [Architecture overview](docs/architecture/architecture-overview.md)
 - [Technology stack](docs/architecture/technology-stack.md)
 - [Security baseline](docs/security/security-baseline.md)
+- [Direct dependency licenses](docs/security/dependency-licenses.md)
 - [Implementation roadmap](docs/roadmap/implementation-roadmap.md)
 
 ## License
 
-No distribution license has been approved. The project is not yet licensed
-for external redistribution.
+ZhiYan is licensed under the
+[Creative Commons Attribution-NonCommercial 4.0 International License](https://creativecommons.org/licenses/by-nc/4.0/).
+See [LICENSE](LICENSE) for the repository copy. Commercial use requires prior
+written permission from the copyright holder.

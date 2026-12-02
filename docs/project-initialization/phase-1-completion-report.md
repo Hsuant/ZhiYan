@@ -364,9 +364,11 @@ dependency auditing, and deployment controls remain documented requirements.
 6. GitHub Actions has not run on a hosted runner.
 7. The reference project has no verifiable remote, Git history, or license
    file.
-8. No distribution license has been approved for ZhiYan.
+8. CC BY-NC 4.0 has been selected, but the license text is a modified summary,
+   and its copyright holder and attribution names are inconsistent.
 9. Production deployment, monitoring, backup, and recovery targets are not
    defined.
+10. A complete transitive dependency and NOTICE inventory is not yet generated.
 
 ## 13. Product Owner Decisions Required
 
@@ -381,7 +383,9 @@ Before Phase B:
 7. Confirm external AI usage, data policy, and budget.
 8. Confirm deployment target and availability expectations.
 9. Confirm language and market requirements.
-10. Confirm ZhiYan's distribution license.
+10. Confirm the final copyright holder and attribution wording, and decide
+    whether to replace the current summary with the official CC BY-NC 4.0
+    legal text.
 
 ## 14. Recommended Next Phase
 
@@ -413,3 +417,28 @@ Recommended sequence:
 Phase 1 can be considered complete because it explicitly established a
 minimal generic foundation while preserving unresolved product questions as
 blocking inputs for later business phases.
+
+## 16. Post-Phase License Amendment
+
+The project owner added `LICENSE` in commit `d5d6514` and selected
+CC BY-NC 4.0.
+
+Project updates made after that commit:
+
+- Declared `CC-BY-NC-4.0` in Python package metadata.
+- Included `LICENSE` in the built wheel.
+- Updated the README license statement.
+- Added the selected license to the confirmed requirements baseline.
+- Recorded the direct dependency license inventory.
+- Preserved the legal inconsistency between the copyright holder and
+  attribution names as an open item.
+
+Updated verification:
+
+- Full quality gate passed.
+- Wheel metadata contains `License-Expression: CC-BY-NC-4.0`.
+- Wheel includes `zhiyan-0.1.0.dist-info/licenses/LICENSE`.
+
+The license selection is integrated. Public distribution still requires
+confirmation of the final copyright identity, attribution wording, official
+license text, and complete transitive dependency notices.
