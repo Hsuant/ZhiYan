@@ -70,10 +70,14 @@ Before adding it:
 
 - Add only justified dependencies.
 - Review license and maintenance status.
+- Maintain a direct and transitive license inventory before distribution.
 - Keep version ranges bounded.
 - Run dependency vulnerability checks when the production dependency set is
   known.
 - Automate dependency updates through reviewed pull requests.
+
+The current direct dependency inventory is recorded in
+[dependency-licenses.md](dependency-licenses.md).
 
 ## 10. Plugins
 
