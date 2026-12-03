@@ -40,7 +40,7 @@ def _request_id(request: Request) -> str:
     return str(value)
 
 
-def _error_response(
+def error_response(
     request: Request,
     *,
     status_code: int,
@@ -69,7 +69,7 @@ def install_error_handlers(app: FastAPI) -> None:
             logger.error("%s: %s", exc.code, exc.message, extra=extra, exc_info=exc)
         else:
             logger.warning("%s: %s", exc.code, exc.message, extra=extra)
-        return _error_response(
+        return error_response(
             request,
             status_code=exc.status_code,
             code=exc.code,
@@ -88,7 +88,7 @@ def install_error_handlers(app: FastAPI) -> None:
             len(exc.errors()),
             extra={"request_id": _request_id(request)},
         )
-        return _error_response(
+        return error_response(
             request,
             status_code=422,
             code="REQUEST_VALIDATION_FAILED",
@@ -103,7 +103,7 @@ def install_error_handlers(app: FastAPI) -> None:
         status_code = int(exc.status_code)
         code = _HTTP_ERROR_CODES.get(status_code, f"HTTP_{status_code}")
         message = _HTTP_ERROR_MESSAGES.get(status_code, "The request failed")
-        return _error_response(
+        return error_response(
             request,
             status_code=status_code,
             code=code,
@@ -119,7 +119,7 @@ def install_error_handlers(app: FastAPI) -> None:
             exc_info=exc,
             extra={"request_id": _request_id(request)},
         )
-        return _error_response(
+        return error_response(
             request,
             status_code=500,
             code="INTERNAL_ERROR",

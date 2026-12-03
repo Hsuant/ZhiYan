@@ -1,38 +1,41 @@
 from fastapi.testclient import TestClient
 
-from zhiyan.bootstrap.app_factory import create_app
-from zhiyan.core.config import Settings
+from zhiyan import __version__
 
 
-def make_client(**settings_overrides: object) -> TestClient:
-    settings = Settings(_env_file=None, **settings_overrides)
-    return TestClient(create_app(settings))
-
-
-def test_liveness_returns_service_identity() -> None:
-    with make_client() as client:
-        response = client.get("/health/live")
+def test_liveness_returns_service_identity(client: TestClient) -> None:
+    response = client.get("/health/live")
 
     assert response.status_code == 200
     assert response.json() == {
         "status": "ok",
         "service": "ZhiYan API",
-        "version": "0.1.0",
+        "version": __version__,
     }
     assert "X-Request-ID" in response.headers
 
 
-def test_readiness_has_no_external_dependency() -> None:
-    with make_client() as client:
-        response = client.get("/health/ready")
+def test_readiness_checks_database_schema(client: TestClient) -> None:
+    response = client.get("/health/ready")
 
     assert response.status_code == 200
-    assert response.json() == {"status": "ready", "checks": {}}
+    assert response.json() == {"status": "ready", "checks": {"database": "ok"}}
 
 
-def test_application_lifespan_marks_start_time() -> None:
-    app = create_app(Settings(_env_file=None))
+def test_application_lifespan_marks_start_time(client: TestClient) -> None:
+    assert client.get("/health/live").status_code == 200
+    assert hasattr(client.app.state, "started_at")
 
-    with TestClient(app) as client:
-        assert client.get("/health/live").status_code == 200
-        assert hasattr(app.state, "started_at")
+
+def test_web_workspace_and_root_redirect_are_served(client: TestClient) -> None:
+    root = client.get("/", follow_redirects=False)
+    assert root.status_code in {302, 307}
+    assert root.headers["location"] == "/app/"
+
+    workspace = client.get("/app/")
+    assert workspace.status_code == 200
+    assert "学习，不必" in workspace.text
+    assert 'id="themeToggle"' in workspace.text
+    assert 'id="sidebarBackdrop"' in workspace.text
+    assert "/app/app.css" in workspace.text
+    assert "/app/app.js" in workspace.text

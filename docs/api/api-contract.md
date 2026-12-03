@@ -1,6 +1,7 @@
 # ZhiYan API Contract
 
-Status: Phase 1 process-level API only.
+Status: Phase 2 process-level API summary. See
+[core-api-reference.md](core-api-reference.md) for business endpoints.
 
 ## Base Conventions
 
@@ -28,15 +29,17 @@ Example:
 
 ### GET `/health/ready`
 
-Indicates whether the service can accept traffic. Phase 1 has no external
-readiness dependency.
+Indicates whether the service can accept traffic. Readiness checks the database
+and requires the expected migrated schema.
 
 Example:
 
 ```json
 {
   "status": "ready",
-  "checks": {}
+  "checks": {
+    "database": "ok"
+  }
 }
 ```
 

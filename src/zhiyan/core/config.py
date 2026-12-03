@@ -37,8 +37,26 @@ class Settings(BaseSettings):
     log_level: LogLevel = LogLevel.INFO
     docs_enabled: bool = True
     cors_origins: list[str] = Field(default_factory=list)
+    database_url: str = "sqlite+pysqlite:///./.artifacts/zhiyan-dev.db"
+    database_echo: bool = False
+    session_ttl_hours: int = Field(default=720, ge=1, le=8760)
+    ai_provider: str = "local"
+    ai_model: str = "local-deterministic-v1"
+    ai_base_url: str = "https://api.openai.com/v1"
+    ai_api_key: str = ""
+    ai_timeout_seconds: float = Field(default=20, ge=1, le=120)
+    ai_max_retries: int = Field(default=2, ge=0, le=5)
+    ai_daily_quota: int = Field(default=100, ge=1, le=10000)
+    ai_fallback_enabled: bool = True
 
-    @field_validator("app_name", "app_version")
+    @field_validator(
+        "app_name",
+        "app_version",
+        "database_url",
+        "ai_provider",
+        "ai_model",
+        "ai_base_url",
+    )
     @classmethod
     def validate_non_empty_text(cls, value: str) -> str:
         normalized = value.strip()
@@ -58,7 +76,19 @@ class Settings(BaseSettings):
     def validate_environment_constraints(self) -> "Settings":
         if self.environment is Environment.PRODUCTION and self.debug:
             raise ValueError("debug mode must be disabled in production")
+        if self.environment is Environment.PRODUCTION and not self.database_url.startswith(
+            ("postgresql+psycopg://", "postgresql://")
+        ):
+            raise ValueError("production database_url must use PostgreSQL")
+        if self.ai_provider not in {"local", "openai_compatible"}:
+            raise ValueError("ai_provider must be local or openai_compatible")
+        if self.ai_provider == "openai_compatible" and not self.ai_api_key.strip():
+            raise ValueError("ai_api_key is required for openai_compatible provider")
         return self
+
+    @property
+    def session_cookie_secure(self) -> bool:
+        return self.environment is Environment.PRODUCTION
 
 
 def load_settings() -> Settings:
