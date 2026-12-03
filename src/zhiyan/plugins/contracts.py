@@ -22,6 +22,21 @@ class PluginHealthStatus(StrEnum):
     UNHEALTHY = "unhealthy"
 
 
+class PluginCapability(StrEnum):
+    AI_PROVIDER = "ai_provider"
+    LEARNING_CONTENT_PROVIDER = "learning_content_provider"
+    ASSESSMENT_PROVIDER = "assessment_provider"
+    RESOURCE_PROVIDER = "resource_provider"
+    NOTIFICATION_PROVIDER = "notification_provider"
+    ANALYTICS_ADAPTER = "analytics_adapter"
+
+
+class PluginErrorPolicy(StrEnum):
+    FAIL_CLOSED = "fail_closed"
+    SKIP_AND_REPORT = "skip_and_report"
+    DEGRADE = "degrade"
+
+
 class PluginDependency(BaseModel):
     plugin_id: str = Field(pattern=r"^[a-z][a-z0-9]*(\.[a-z][a-z0-9_-]*)+$")
     version: str = Field(min_length=1)
@@ -37,6 +52,8 @@ class PluginManifest(BaseModel):
     dependencies: tuple[PluginDependency, ...] = ()
     permissions: frozenset[str] = Field(default_factory=frozenset)
     config_schema: dict[str, object] = Field(default_factory=dict)
+    capabilities: frozenset[PluginCapability] = Field(default_factory=frozenset)
+    error_policy: PluginErrorPolicy = PluginErrorPolicy.SKIP_AND_REPORT
 
     @field_validator(
         "plugin_id", "name", "version", "description", "entry_point", "zhiyan_api_version"
@@ -52,6 +69,7 @@ class PluginManifest(BaseModel):
 class PluginHealth(BaseModel):
     status: PluginHealthStatus
     message: str | None = None
+    checked_at: str | None = None
 
 
 class Plugin(Protocol):
