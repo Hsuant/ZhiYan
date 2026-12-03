@@ -11,8 +11,8 @@
 
 ### Unit Tests
 
-Test pure configuration, error mapping, plugin contracts, and future domain
-rules.
+Test configuration, security primitives, error mapping, plugin contracts,
+learning domain rules, state transitions, and path planning.
 
 Must not use:
 
@@ -24,7 +24,7 @@ Must not use:
 
 Test the FastAPI application through its HTTP boundary.
 
-Phase 1 coverage:
+Process coverage:
 
 - Application startup.
 - Health endpoints.
@@ -41,11 +41,11 @@ Phase 1 rule:
 - `zhiyan.core` must not import `bootstrap`, `modules`, `infrastructure`,
   `plugins`, or `api`.
 
-Future rules:
+Implemented rules:
 
 - No cross-module private imports.
-- Domain code must not import framework or ORM packages.
-- Infrastructure adapters must implement module-owned ports.
+- Domain code does not import frameworks, ORM, or infrastructure.
+- Bootstrap is not imported by business modules.
 
 ### Configuration Tests
 
@@ -70,7 +70,7 @@ assertions:
 - Safe failure.
 - Health semantics.
 - Error contract.
-- Future authorization and persistence invariants.
+- Authorization and persistence invariants.
 
 Coverage thresholds can be added after the business codebase exists.
 

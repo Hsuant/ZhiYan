@@ -4,6 +4,7 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 SOURCE_ROOT = PROJECT_ROOT / "src" / "zhiyan"
 CORE_ROOT = SOURCE_ROOT / "core"
+MODULES_ROOT = SOURCE_ROOT / "modules"
 
 FORBIDDEN_CORE_PREFIXES = (
     "zhiyan.api",
@@ -49,5 +50,43 @@ def test_source_contains_no_reference_project_branding() -> None:
         and path.suffix in {".py", ".md", ".toml", ".yaml", ".yml"}
         and "pathmind" in path.read_text(encoding="utf-8", errors="ignore").lower()
     )
+
+    assert violations == []
+
+
+def test_domain_does_not_import_frameworks_or_infrastructure() -> None:
+    violations: list[str] = []
+    forbidden = (
+        "fastapi",
+        "sqlalchemy",
+        "alembic",
+        "zhiyan.api",
+        "zhiyan.bootstrap",
+        "zhiyan.infrastructure",
+        "zhiyan.shared",
+    )
+    for path in MODULES_ROOT.glob("*/domain/**/*.py"):
+        for module in imported_modules(path):
+            if module.startswith(forbidden):
+                violations.append(f"{path.relative_to(PROJECT_ROOT)} imports {module}")
+
+    assert violations == []
+
+
+def test_modules_do_not_import_bootstrap_or_other_module_internals() -> None:
+    violations: list[str] = []
+    for path in MODULES_ROOT.rglob("*.py"):
+        relative = path.relative_to(MODULES_ROOT)
+        if len(relative.parts) < 2:
+            continue
+        owner = relative.parts[0]
+        for module in imported_modules(path):
+            if module.startswith("zhiyan.bootstrap"):
+                violations.append(f"{path.relative_to(PROJECT_ROOT)} imports {module}")
+            if not module.startswith("zhiyan.modules."):
+                continue
+            target = module.removeprefix("zhiyan.modules.").split(".", maxsplit=1)[0]
+            if target != owner and not module.endswith(".contracts"):
+                violations.append(f"{path.relative_to(PROJECT_ROOT)} imports {module}")
 
     assert violations == []
