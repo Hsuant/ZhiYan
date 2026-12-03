@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#08090d" />
+    <title>ZhiYan 知研</title>
+    <script>
+      try {
+        document.documentElement.dataset.theme = localStorage.getItem("zhiyan-theme") || "dark";
+      } catch {
+        document.documentElement.dataset.theme = "dark";
+      }
+    </script>
+    <link rel="stylesheet" href="/app/app.css" />
+  </head>
+  <body>
+    <svg class="icon-sprite" aria-hidden="true">
+      <symbol id="icon-orbit" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="7.5"></circle>
+        <path d="M4.4 9.1c2.8-3.8 9-5.2 12.5-2.5 3.4 2.7 2 7.7-2.1 10-4.1 2.4-9 1.7-10.4-1"></path>
+        <circle cx="12" cy="12" r="1.7" class="icon-fill"></circle>
+      </symbol>
+      <symbol id="icon-grid" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="7" height="9" rx="1"></rect>
+        <rect x="14" y="3" width="7" height="5" rx="1"></rect>
+        <rect x="14" y="12" width="7" height="9" rx="1"></rect>
+        <rect x="3" y="16" width="7" height="5" rx="1"></rect>
+      </symbol>
+      <symbol id="icon-plus" viewBox="0 0 24 24">
+        <path d="M5 12h14M12 5v14"></path>
+      </symbol>
+      <symbol id="icon-user" viewBox="0 0 24 24">
+        <path d="M18 20a6 6 0 0 0-12 0"></path>
+        <circle cx="12" cy="10" r="4"></circle>
+        <circle cx="12" cy="12" r="10"></circle>
+      </symbol>
+      <symbol id="icon-logout" viewBox="0 0 24 24">
+        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+        <polyline points="16 17 21 12 16 7"></polyline>
+        <line x1="21" x2="9" y1="12" y2="12"></line>
+      </symbol>
+      <symbol id="icon-menu" viewBox="0 0 24 24">
+        <line x1="4" x2="20" y1="12" y2="12"></line>
+        <line x1="4" x2="20" y1="6" y2="6"></line>
+        <line x1="4" x2="20" y1="18" y2="18"></line>
+      </symbol>
+      <symbol id="icon-arrow" viewBox="0 0 24 24">
+        <path d="M5 12h14"></path>
+        <path d="m12 5 7 7-7 7"></path>
+      </symbol>
+      <symbol id="icon-clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10"></circle>
+        <polyline points="12 6 12 12 16.5 12"></polyline>
+      </symbol>
+      <symbol id="icon-check" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10"></circle>
+        <path d="m9 12 2 2 4-4"></path>
+      </symbol>
+      <symbol id="icon-chart" viewBox="0 0 24 24">
+        <line x1="18" x2="18" y1="20" y2="10"></line>
+        <line x1="12" x2="12" y1="20" y2="4"></line>
+        <line x1="6" x2="6" y1="20" y2="14"></line>
+      </symbol>
+      <symbol id="icon-book" viewBox="0 0 24 24">
+        <path d="M12 7v14"></path>
+        <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path>
+      </symbol>
+      <symbol id="icon-spark" viewBox="0 0 24 24">
+        <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path>
+        <path d="M20 3v4M22 5h-4M4 17v2M5 18H3"></path>
+      </symbol>
+      <symbol id="icon-target" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10"></circle>
+        <circle cx="12" cy="12" r="6"></circle>
+        <circle cx="12" cy="12" r="2"></circle>
+      </symbol>
+      <symbol id="icon-chevron" viewBox="0 0 24 24">
+        <path d="m6 9 6 6 6-6"></path>
+      </symbol>
+      <symbol id="icon-moon" viewBox="0 0 24 24">
+        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+      </symbol>
+      <symbol id="icon-sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4"></circle>
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+      </symbol>
+      <symbol id="icon-arrow-left" viewBox="0 0 24 24">
+        <path d="M19 12H5"></path>
+        <path d="m12 19-7-7 7-7"></path>
+      </symbol>
+      <symbol id="icon-play" viewBox="0 0 24 24">
+        <polygon points="6 3 20 12 6 21 6 3"></polygon>
+      </symbol>
+      <symbol id="icon-x" viewBox="0 0 24 24">
+        <path d="M18 6 6 18"></path>
+        <path d="m6 6 12 12"></path>
+      </symbol>
+    </svg>
+
+    <div id="topProgress" class="top-progress" aria-hidden="true"><i></i></div>
+    <header class="topbar">
+      <div class="brand-wrap">
+        <button id="sidebarToggle" class="icon-button sidebar-toggle" type="button" aria-label="收起或打开导航" aria-controls="mainNav" aria-expanded="true">
+          <svg aria-hidden="true"><use href="#icon-menu"></use></svg>
+        </button>
+        <a class="brand" href="#dashboard" aria-label="ZhiYan 首页">
+          <span class="brand-mark">
+            <svg aria-hidden="true"><use href="#icon-orbit"></use></svg>
+          </span>
+          <span class="brand-copy">
+            <strong>ZhiYan</strong>
+            <small>知研</small>
+          </span>
+        </a>
+      </div>
+
+      <nav id="mainNav" class="main-nav" aria-label="主导航" hidden>
+        <span class="nav-section-label">学习</span>
+        <a href="#dashboard" data-nav="dashboard">
+          <svg aria-hidden="true"><use href="#icon-grid"></use></svg>
+          <span>工作台</span>
+        </a>
+        <a href="#plans" data-nav="plans">
+          <svg aria-hidden="true"><use href="#icon-target"></use></svg>
+          <span>学习计划</span>
+        </a>
+        <a href="#assessments" data-nav="assessments">
+          <svg aria-hidden="true"><use href="#icon-check"></use></svg>
+          <span>学习评估</span>
+        </a>
+        <a href="#analytics" data-nav="analytics">
+          <svg aria-hidden="true"><use href="#icon-chart"></use></svg>
+          <span>学习分析</span>
+        </a>
+        <a href="#knowledge" data-nav="knowledge">
+          <svg aria-hidden="true"><use href="#icon-book"></use></svg>
+          <span>知识结构</span>
+        </a>
+        <a href="#create" data-nav="create">
+          <svg aria-hidden="true"><use href="#icon-plus"></use></svg>
+          <span>创建计划</span>
+        </a>
+        <span class="nav-section-label">账户</span>
+        <a href="#account" data-nav="account">
+          <svg aria-hidden="true"><use href="#icon-user"></use></svg>
+          <span>账户设置</span>
+        </a>
+      </nav>
+
+      <div id="accountMenu" class="account-menu" hidden>
+        <div class="user-summary">
+          <span id="navUserAvatar" class="avatar">知</span>
+          <span>
+            <strong id="navUserName"></strong>
+            <small id="navUserEmail"></small>
+          </span>
+        </div>
+        <button id="themeToggle" class="icon-button" type="button" aria-label="切换明暗主题" aria-pressed="false" title="切换明暗主题">
+          <svg aria-hidden="true"><use id="themeIcon" href="#icon-moon"></use></svg>
+        </button>
+        <button id="logoutButton" class="icon-button" type="button" aria-label="退出登录" title="退出登录">
+          <svg aria-hidden="true"><use href="#icon-logout"></use></svg>
+        </button>
+      </div>
+    </header>
+    <button id="sidebarBackdrop" class="sidebar-backdrop" type="button" aria-label="关闭导航"></button>
+
+    <main>
+      <section id="authView" class="auth-layout" hidden>
+        <div class="auth-intro">
+          <span class="eyebrow-pill">
+            <svg aria-hidden="true"><use href="#icon-spark"></use></svg>
+            个性化学习，围绕你的目标构建
+          </span>
+          <h1>学习，不必<br />从混乱开始。</h1>
+          <p class="lede">
+            ZhiYan 把模糊的学习愿望拆成清晰阶段、可执行任务和可验证成果，让每一步都知道为什么而学。
+          </p>
+          <div class="auth-benefits">
+            <span><svg aria-hidden="true"><use href="#icon-check"></use></svg>结构清晰的路径</span>
+            <span><svg aria-hidden="true"><use href="#icon-check"></use></svg>真实可追踪的进度</span>
+          </div>
+          <div class="path-preview" aria-hidden="true">
+            <div class="preview-topline">
+              <span>你的学习路径</span>
+              <span class="mini-badge">规则生成</span>
+            </div>
+            <div class="preview-title-row">
+              <strong>Python 后端能力</strong>
+              <span>68%</span>
+            </div>
+            <div class="preview-progress"><i></i></div>
+            <div class="preview-next">
+              <span class="preview-icon"><svg><use href="#icon-target"></use></svg></span>
+              <span><small>下一阶段</small><strong>完成小型 API 项目</strong></span>
+              <span class="preview-time"><svg><use href="#icon-clock"></use></svg>45 分钟</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="auth-panel">
+          <div class="panel-heading">
+            <span class="eyebrow">进入学习工作台</span>
+            <h2>继续构建你的路径</h2>
+            <p>登录已有账户，或创建新的学习者账户。</p>
+          </div>
+          <div class="segmented" role="tablist" aria-label="账户操作">
+            <button type="button" class="active" data-auth-tab="login">登录</button>
+            <button type="button" data-auth-tab="register">注册</button>
+          </div>
+          <form id="loginForm" class="stack-form">
+            <label>邮箱<input name="email" type="email" autocomplete="email" placeholder="you@example.com" required /></label>
+            <label>密码<input name="password" type="password" autocomplete="current-password" placeholder="输入密码" required /></label>
+            <button class="primary-button wide" type="submit">登录 <svg aria-hidden="true"><use href="#icon-arrow"></use></svg></button>
+          </form>
+          <form id="registerForm" class="stack-form" hidden>
+            <label>显示名称<input name="display_name" maxlength="80" autocomplete="name" placeholder="你希望怎样被称呼" required /></label>
+            <label>邮箱<input name="email" type="email" autocomplete="email" placeholder="you@example.com" required /></label>
+            <label>密码<input name="password" type="password" minlength="10" maxlength="128" autocomplete="new-password" placeholder="至少 10 个字符" required /></label>
+            <p class="field-help">密码只以带盐哈希保存，不记录登录凭证。</p>
+            <button class="primary-button wide" type="submit">注册并开始 <svg aria-hidden="true"><use href="#icon-arrow"></use></svg></button>
+          </form>
+          <p class="security-note"><svg aria-hidden="true"><use href="#icon-check"></use></svg> 你的学习计划默认仅自己可见</p>
+        </div>
+      </section>
+
+      <section id="dashboardView" class="page-shell" hidden>
+        <div class="page-heading">
+          <div>
+            <span class="eyebrow">学习工作台</span>
+            <h1 id="dashboardGreeting">今天继续推进什么？</h1>
+            <p>保持节奏，比一次性做完更重要。</p>
+          </div>
+          <a class="primary-link" href="#create">
+            创建学习计划
+            <svg aria-hidden="true"><use href="#icon-plus"></use></svg>
+          </a>
+        </div>
+        <div id="dashboardMetrics" class="metric-grid"></div>
+        <div id="dashboardNext" class="next-action"></div>
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">你的路径</span>
+            <h2>我的学习计划</h2>
+            <p>从当前阶段继续，或回顾已有路径。</p>
+          </div>
+        </div>
+        <div id="planList" class="plan-list" aria-live="polite"></div>
+      </section>
+
+      <section id="plansView" class="page-shell" hidden>
+        <div class="page-heading">
+          <div>
+            <span class="eyebrow">计划管理</span>
+            <h1>管理正在进行的学习路径。</h1>
+            <p>暂停、恢复、归档或查看每份计划的历史版本。</p>
+          </div>
+          <a class="primary-link" href="#create">新建学习计划 <svg aria-hidden="true"><use href="#icon-plus"></use></svg></a>
+        </div>
+        <div class="toolbar">
+          <label class="toolbar-field">状态
+            <select id="planStatusFilter">
+              <option value="">全部计划</option>
+              <option value="active">执行中</option>
+              <option value="paused">已暂停</option>
+              <option value="draft">草稿</option>
+              <option value="completed">已完成</option>
+              <option value="archived">已归档</option>
+            </select>
+          </label>
+        </div>
+        <div id="allPlanList" class="plan-list" aria-live="polite"></div>
+      </section>
+
+      <section id="assessmentsView" class="page-shell" hidden>
+        <div class="page-heading">
+          <div>
+            <span class="eyebrow">学习评估</span>
+            <h1>用证据确认掌握程度。</h1>
+            <p>完成全部任务后提交阶段验证；标记完成不等于已经掌握。</p>
+          </div>
+        </div>
+        <div id="assessmentSummary" class="metric-grid"></div>
+        <div class="analysis-grid">
+          <section class="data-panel">
+            <div class="section-heading compact">
+              <div><span class="eyebrow">历史记录</span><h2>阶段验证</h2></div>
+            </div>
+            <div id="assessmentHistory" class="record-list"></div>
+          </section>
+          <section class="data-panel">
+            <div class="section-heading compact">
+              <div><span class="eyebrow">掌握状态</span><h2>知识点</h2></div>
+            </div>
+            <div id="knowledgeMastery" class="mastery-list"></div>
+          </section>
+        </div>
+        <section id="assessmentAiFeedback" class="data-panel ai-panel" hidden></section>
+      </section>
+
+      <section id="analyticsView" class="page-shell" hidden>
+        <div class="page-heading">
+          <div>
+            <span class="eyebrow">学习分析</span>
+            <h1>看清投入、进度和偏差。</h1>
+            <p>学习时间只统计你明确记录的实际分钟，估算任务时长不会冒充真实投入。</p>
+          </div>
+          <label class="toolbar-field">统计范围
+            <select id="analyticsDays">
+              <option value="7">最近 7 天</option>
+              <option value="14">最近 14 天</option>
+              <option value="30" selected>最近 30 天</option>
+              <option value="90">最近 90 天</option>
+            </select>
+          </label>
+        </div>
+        <div id="analyticsMetrics" class="metric-grid"></div>
+        <div class="analysis-grid">
+          <section class="data-panel wide-panel">
+            <div class="section-heading compact">
+              <div><span class="eyebrow">实际投入</span><h2>每日学习时间</h2></div>
+            </div>
+            <div id="learningTrend" class="bar-chart"></div>
+          </section>
+          <section class="data-panel">
+            <div class="section-heading compact">
+              <div><span class="eyebrow">任务状态</span><h2>完成分布</h2></div>
+            </div>
+            <div id="taskDistribution" class="distribution"></div>
+          </section>
+          <section class="data-panel wide-panel">
+            <div class="section-heading compact">
+              <div><span class="eyebrow">计划偏差</span><h2>时间风险</h2></div>
+            </div>
+            <div id="planRisks" class="record-list"></div>
+          </section>
+          <section class="data-panel wide-panel">
+            <div class="section-heading compact">
+              <div><span class="eyebrow">数据反馈</span><h2>近期结论</h2></div>
+            </div>
+            <div id="analyticsFeedback" class="feedback-list"></div>
+          </section>
+        </div>
+      </section>
+
+      <section id="knowledgeView" class="page-shell" hidden>
+        <div class="page-heading">
+          <div>
+            <span class="eyebrow">知识结构</span>
+            <h1>先看清概念，再安排学习顺序。</h1>
+            <p>知识结构可复用；你的学习路径是围绕个人目标形成的执行顺序。</p>
+          </div>
+          <label class="toolbar-field">检索知识点
+            <input id="knowledgeSearch" placeholder="输入主题，例如 Python" />
+          </label>
+        </div>
+        <div id="knowledgeGraph" class="knowledge-grid" aria-live="polite"></div>
+      </section>
+
+      <section id="createView" class="page-shell narrow" hidden>
+        <div class="page-heading">
+          <div>
+            <span class="eyebrow">新建路径</span>
+            <h1>先定义结果，<br />再安排过程。</h1>
+            <p>系统会立即生成结构化草稿。只有确认后，路径才进入执行状态。</p>
+          </div>
+        </div>
+        <form id="createPlanForm" class="form-sheet">
+          <div class="form-grid">
+            <label class="span-2">学习主题<input name="topic" maxlength="120" placeholder="例如：Python" required /></label>
+            <label class="span-2">希望达到什么能力<textarea name="goal_statement" maxlength="2000" rows="3" placeholder="例如：三个月内能够独立完成一个小型后端项目" required></textarea></label>
+            <div class="span-2 goal-ai-row">
+              <button id="analyzeGoalButton" class="secondary-button" type="button">
+                <svg aria-hidden="true"><use href="#icon-spark"></use></svg>解析目标并补充信息
+              </button>
+              <span id="goalAnalysisHint" class="field-help">只提取你明确提供的信息，缺失项不会自动编造。</span>
+            </div>
+            <label>当前水平
+              <select name="current_level">
+                <option value="beginner">零基础</option>
+                <option value="elementary">初级</option>
+                <option value="intermediate">中级</option>
+                <option value="advanced">高级</option>
+              </select>
+            </label>
+            <label>每周学习分钟数<input name="weekly_minutes" type="number" min="30" max="10080" value="480" required /></label>
+            <label>目标完成日期<input name="target_date" type="date" /></label>
+            <label>学习偏好
+              <select name="preference">
+                <option value="mixed">综合</option>
+                <option value="reading">阅读</option>
+                <option value="practice">实践</option>
+                <option value="video">视频</option>
+              </select>
+            </label>
+            <label class="span-2">补充说明<textarea name="notes" maxlength="4000" rows="3" placeholder="时间限制、已有资料、薄弱环节等"></textarea></label>
+          </div>
+          <div class="form-actions">
+            <a class="secondary-link" href="#dashboard">取消</a>
+            <button class="primary-button" type="submit">生成路径草稿 <svg aria-hidden="true"><use href="#icon-arrow"></use></svg></button>
+          </div>
+        </form>
+      </section>
+
+      <section id="planView" class="page-shell" hidden>
+        <div id="planHeader"></div>
+        <div id="planWarnings" class="warning-band"></div>
+        <div class="plan-layout">
+          <div id="pathContent" class="path-content"></div>
+          <aside class="plan-sidebar">
+            <section class="side-section">
+              <div class="side-heading">
+                <div>
+                  <span class="eyebrow">可解释推荐</span>
+                  <h2>下一步建议</h2>
+                </div>
+              </div>
+              <div id="recommendationList"></div>
+            </section>
+            <section class="side-section">
+              <div class="side-heading">
+                <div>
+                  <span class="eyebrow">下一步</span>
+                  <h2>调整建议</h2>
+                </div>
+                <span id="adjustmentCount" class="count-badge">0</span>
+              </div>
+              <div id="adjustmentList"></div>
+            </section>
+            <section class="side-section">
+              <span class="eyebrow">历史记录</span>
+              <h2>版本历史</h2>
+              <div id="versionHistory"></div>
+            </section>
+          </aside>
+        </div>
+      </section>
+
+      <section id="accountView" class="page-shell narrow" hidden>
+        <div class="page-heading">
+          <div>
+            <span class="eyebrow">账户设置</span>
+            <h1>管理你的账户与数据。</h1>
+            <p>导出学习记录，或管理当前账户。</p>
+          </div>
+        </div>
+        <section class="settings-section">
+          <div class="setting-icon"><svg aria-hidden="true"><use href="#icon-user"></use></svg></div>
+          <div class="setting-content">
+            <h2>个人资料</h2>
+            <form id="profileForm" class="inline-form">
+              <label>显示名称<input name="display_name" maxlength="80" required /></label>
+              <button class="primary-button" type="submit">保存</button>
+            </form>
+          </div>
+        </section>
+        <section class="settings-section">
+          <div class="setting-icon"><svg aria-hidden="true"><use href="#icon-chart"></use></svg></div>
+          <div class="setting-content">
+            <h2>数据导出</h2>
+            <p>下载账户信息和全部学习计划的结构化 JSON。</p>
+            <button id="exportButton" class="secondary-button" type="button">导出我的数据</button>
+          </div>
+        </section>
+        <section class="settings-section danger-zone">
+          <div class="setting-icon"><svg aria-hidden="true"><use href="#icon-logout"></use></svg></div>
+          <div class="setting-content">
+            <h2>注销账户</h2>
+            <p>账户和关联学习数据将被删除。此操作不可撤销。</p>
+            <button id="deleteAccountButton" class="danger-button" type="button">永久注销账户</button>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <div id="loadingOverlay" class="loading-overlay" hidden>
+      <div class="spinner" aria-label="正在加载"></div>
+    </div>
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <dialog id="noteDialog" class="dialog">
+      <form method="dialog" id="noteForm">
+        <span class="eyebrow">任务完成记录</span>
+        <h2 id="noteDialogTitle">记录本次学习</h2>
+        <label>学习笔记<textarea name="note" rows="5" maxlength="4000" placeholder="记录完成情况、问题或下一步"></textarea></label>
+        <label>实际学习分钟数（可选）<input name="actual_minutes" type="number" min="1" max="10080" placeholder="例如：45" /></label>
+        <div class="dialog-actions">
+          <button value="cancel" class="secondary-button">取消</button>
+          <button value="confirm" class="primary-button">确认完成</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="taskDialog" class="dialog task-dialog">
+      <div class="task-dialog-body">
+        <div class="dialog-title-row">
+          <div>
+            <span class="eyebrow">任务详情</span>
+            <h2 id="taskDialogTitle">学习任务</h2>
+          </div>
+          <button id="closeTaskDialog" class="icon-button" type="button" aria-label="关闭任务详情">
+            <svg aria-hidden="true"><use href="#icon-x"></use></svg>
+          </button>
+        </div>
+        <div id="taskDialogContent"></div>
+        <form id="taskNotesForm" class="stack-form">
+          <label>学习笔记<textarea name="notes" rows="4" maxlength="4000" placeholder="记录理解、问题和下一步"></textarea></label>
+          <button class="primary-button" type="submit">保存学习笔记</button>
+        </form>
+        <section class="task-subsection">
+          <div class="section-heading compact">
+            <div><span class="eyebrow">学习资源</span><h2>关联材料</h2></div>
+          </div>
+          <div id="taskResources"></div>
+          <form id="resourceForm" class="form-grid compact-form">
+            <label class="span-2">资源名称<input name="title" maxlength="200" required /></label>
+            <label class="span-2">链接（笔记和书籍可留空）<input name="url" type="url" maxlength="2000" placeholder="https://..." /></label>
+            <label>资源类型
+              <select name="resource_type">
+                <option value="article">文章</option>
+                <option value="document">文档</option>
+                <option value="video">视频</option>
+                <option value="course">课程</option>
+                <option value="book">书籍</option>
+                <option value="note">个人笔记</option>
+              </select>
+            </label>
+            <label>来源<input name="source_name" maxlength="200" placeholder="来源名称" /></label>
+            <div class="span-2"><button class="secondary-button" type="submit">创建并关联资源</button></div>
+          </form>
+        </section>
+        <section class="task-subsection ai-panel">
+          <div class="section-heading compact">
+            <div><span class="eyebrow">AI 学习辅助</span><h2>围绕当前任务获得提示</h2></div>
+            <button id="assistTaskButton" class="secondary-button" type="button">
+              <svg aria-hidden="true"><use href="#icon-spark"></use></svg>生成学习提示
+            </button>
+          </div>
+          <div id="taskAssistance" class="ai-result"><p class="field-help">AI 只提供与当前任务相关的解释和练习建议，不会修改学习路径。</p></div>
+        </section>
+      </div>
+    </dialog>
+
+    <dialog id="confirmDialog" class="dialog">
+      <form method="dialog">
+        <span class="eyebrow">请确认</span>
+        <h2 id="confirmDialogTitle">确认操作</h2>
+        <p id="confirmDialogMessage" class="dialog-message"></p>
+        <div class="dialog-actions">
+          <button value="cancel" class="secondary-button">取消</button>
+          <button value="confirm" class="danger-button">确认</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="scheduleDialog" class="dialog">
+      <form id="scheduleForm">
+        <span class="eyebrow">路径调整</span>
+        <h2>调整学习时间安排</h2>
+        <p id="scheduleCurrentHint" class="field-help"></p>
+        <label>每周学习分钟数<input name="weekly_minutes" type="number" min="30" max="10080" required /></label>
+        <label>目标完成日期<input name="target_date" type="date" /></label>
+        <label>调整原因<textarea name="reason" maxlength="200" rows="3" required placeholder="例如：工作安排变化，每周可投入时间减少"></textarea></label>
+        <label class="checkbox-row"><input name="trim_optional" type="checkbox" />同时移除未完成的非核心可选任务</label>
+        <p class="field-help">提交后会创建新的路径版本，已完成任务和历史版本继续保留。重复提交或旧版本操作会被拒绝。</p>
+        <div class="dialog-actions">
+          <button value="cancel" class="secondary-button" formmethod="dialog">取消</button>
+          <button class="primary-button" type="submit">创建调整版本</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="/app/app.js" defer></script>
+  </body>
+</html>
