@@ -1,6 +1,6 @@
 # ZhiYan Requirements Baseline
 
-Status: Phase 1 baseline.
+Status: Phase 2 P0 baseline approved by the product owner on 2026-12-02.
 
 ## 1. Requirement Status Definitions
 
@@ -39,30 +39,30 @@ Status: Phase 1 baseline.
 
 ## 3. High-Priority Pending Requirements
 
-| ID | Question |
+The Phase 2 product decisions resolve the first domain questions:
+
+| ID | Resolution |
 | --- | --- |
-| REQ-Q01 | What user problem does ZhiYan solve, and how is success measured? |
-| REQ-Q02 | Who is the primary user and what is the primary end-to-end workflow? |
-| REQ-Q03 | What inputs, outputs, and domain entities are essential? |
-| REQ-Q04 | Which data is sensitive, regulated, or subject to retention limits? |
-| REQ-Q05 | Does the first release require accounts, roles, and permissions? |
-| REQ-Q06 | Is the first release an API, web application, desktop application, or mixed product? |
-| REQ-Q07 | What deployment environment and availability target are required? |
-| REQ-Q08 | Are external AI or paid services allowed, and under what cost constraints? |
-| REQ-Q09 | Which jurisdictions and languages must be supported? |
-| REQ-Q10 | What commercial model and licensing exceptions apply beyond the current noncommercial license? |
+| REQ-Q01 | Turn a personal learning goal into an executable, trackable, and verifiable path. |
+| REQ-Q02 | Primary user: individual self-directed learners. Primary P0 workflow: goal, path, task, assessment, adjustment. |
+| REQ-Q03 | Core data: accounts, goals, plans, path versions, stages, tasks, progress, assessments, adjustments. |
+| REQ-Q04 | Learning goals, notes, and progress are private medium-sensitivity data. |
+| REQ-Q05 | Learner accounts and resource ownership are required; complex RBAC is not. |
+| REQ-Q06 | First release is a responsive Web application plus REST API. |
+| REQ-Q07 | PostgreSQL and a modular monolith are selected; availability target is 99.5% monthly. |
+| REQ-Q08 | Configurable AI is allowed as an optional provider; rule generation is the required fallback. |
+| REQ-Q09 | Initial user interface is Simplified Chinese. |
+| REQ-Q10 | Commercial and public-distribution licensing remain owner/legal decisions. |
 
 ## 4. Medium-Priority Candidate Requirements
 
-These are not approved:
+Still not approved for the current P0:
 
-- User authentication and organization-level authorization.
-- Persistent relational data storage.
 - Background jobs and asynchronous processing.
 - File ingestion and document processing.
 - Search and retrieval.
-- Provider-independent AI assistance.
-- Audit history and workflow replay.
+- External email delivery and email verification.
+- External AI provider execution.
 - Plugin discovery and installation.
 - Web administration interface.
 
@@ -91,9 +91,11 @@ These are not approved:
 
 ### Performance
 
-- The foundation must start quickly without external services.
-- Health endpoints must respond from process state only.
-- Concrete latency targets require an approved workload.
+- Normal APIs, path queries, progress writes, and authentication target P95 at
+  or below 500 ms in the eventual deployment.
+- Path generation targets 30 seconds or less; rule generation is immediate.
+- The MVP acceptance target is 50 concurrent active requests.
+- These targets require deployment load testing and are not local claims.
 
 ### Security
 
@@ -136,15 +138,16 @@ These are not approved:
 
 ### Data Reliability
 
-- No data layer is selected until requirements exist.
-- Future migrations must be versioned and reviewed.
+- Business writes commit transactionally and are queryable after success.
+- Schema changes use Alembic migrations.
+- Application startup does not mutate schema.
 
 ### Availability
 
-- Phase 1 has no external dependency in readiness.
-- Availability targets are pending product confirmation.
+- Readiness verifies database connectivity and expected schema presence.
+- Monthly availability target: 99.5% for the approved deployment.
 
 ### Internationalization and Localization
 
 - API error codes are language-neutral.
-- User-facing language and localization scope are unconfirmed.
+- The initial Web interface is Simplified Chinese.

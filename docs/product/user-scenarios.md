@@ -1,90 +1,30 @@
 # ZhiYan User Scenarios
 
-Status: baseline scenarios only. No end-user business journey is confirmed.
+## Primary P0 Journey
 
-## 1. Developer Starts the Application
+**Actor:** Learner
 
-**Actor:** ZhiYan developer.
+1. Register and sign in.
+2. Create a Python learning goal with a 90-day target and weekly time budget.
+3. Receive a structured draft with prerequisite-ordered stages and tasks.
+4. Confirm the path.
+5. Start and complete the first stage tasks, recording notes.
+6. Submit a not-mastered assessment with evidence.
+7. Review the suggested remediation.
+8. Apply the suggestion and see a new path version with an explicit review task.
+9. Refresh the page and retrieve the same persisted state.
 
-**Goal:** Run the API locally and confirm the foundation is operational.
+## Supporting Scenarios
 
-**Flow:**
+- Duplicate create request returns the same plan under the same owner and
+  idempotency key.
+- Invalid task transition returns a conflict without partial writes.
+- Another learner cannot read or modify the plan.
+- Login creates a revocable session; logout makes it unusable.
+- Account export returns structured learning data.
+- Account deletion removes access and owner data.
 
-1. Activate the project virtual environment.
-2. Start the application with Uvicorn.
-3. Call `/health/live`.
-4. Open API documentation when enabled.
+## Out of Scope
 
-**Success:** The process starts without external services and returns the
-expected service identity and version.
-
-## 2. Operator Checks Service Readiness
-
-**Actor:** Local operator or CI job.
-
-**Goal:** Determine whether the application can accept traffic.
-
-**Flow:**
-
-1. Call `/health/ready`.
-2. Inspect the response and status code.
-
-**Success:** The service reports ready only when required dependencies are
-available. Phase 1 deliberately has no external dependencies.
-
-## 3. Engineer Adds a Business Module
-
-**Actor:** ZhiYan engineer.
-
-**Goal:** Add a confirmed capability without weakening boundaries.
-
-**Preconditions:**
-
-- A product requirement exists.
-- The domain model and public contract are reviewed.
-- Required architecture decisions are accepted.
-
-**Flow:**
-
-1. Create the module under `src/zhiyan/modules/<name>/`.
-2. Define its domain, application, and API boundaries as required.
-3. Integrate through the application composition root.
-4. Add tests and update contracts.
-
-**Success:** The module is independently testable and does not import another
-module's internal implementation.
-
-## 4. Product Owner Defines the First User Journey
-
-**Actor:** ZhiYan product owner.
-
-**Goal:** Replace the provisional product scope with a validated end-user path.
-
-**Outputs required:**
-
-- Problem statement.
-- Primary actor and trigger.
-- Step-by-step flow.
-- Required data and permissions.
-- Success and failure conditions.
-- Non-functional constraints.
-
-**Success:** The scenario can be traced to requirements and acceptance tests.
-
-This scenario is a discovery activity, not a product feature.
-
-## 5. Future User Scenario Template
-
-Future end-user scenarios must record:
-
-- Actor.
-- Trigger and context.
-- Intended outcome.
-- Preconditions.
-- Main flow.
-- Error and recovery flows.
-- Data accessed or changed.
-- Success measure.
-- Related requirements.
-
-No fictional end-user scenario will be added before those inputs are confirmed.
+Teacher dashboards, organizations, collaboration, course marketplace, complex
+exams, and live external AI calls are not part of the first journey.

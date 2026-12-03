@@ -1,83 +1,41 @@
 # ZhiYan Product Vision
 
-Status: provisional. Business definition is not yet approved.
+Status: Phase 2 P0 baseline approved.
 
-## Confirmed Product Constraints
+## Positioning
 
-- ZhiYan is an independent software product.
-- ZhiYan must establish its own naming, architecture, interaction model, and
-  technical standards.
-- Reference projects are research inputs only.
-- Unconfirmed ideas must not be implemented as business requirements.
+ZhiYan is a personalized intelligent learning planning and management platform.
+It helps an individual self-directed learner turn a vague goal into a
+structured, executable, trackable, and verifiable learning path.
 
-## Vision Statement
+## Primary User
 
-ZhiYan aims to become a reliable, explainable, and extensible intelligent
-software product whose core workflows can be developed and operated with clear
-ownership boundaries.
-
-The specific problem domain, target users, value proposition, and commercial
-model are intentionally not defined in Phase 1 because no authoritative product
-requirements have been supplied.
-
-## Problems ZhiYan Will Solve
-
-Not yet confirmed.
-
-The project may address knowledge work, decision support, content processing,
-professional workflows, or another domain. Selecting a domain without evidence
-would create a false product baseline.
-
-## Target Users
-
-Not yet confirmed.
-
-Candidate segments must be evaluated in Phase 2 against real user problems,
-frequency of use, willingness to adopt, and operational constraints.
-
-## Why Users Would Need It
-
-Not yet confirmed.
-
-Later discovery must identify a measurable user problem, the current
-alternative, and a reason ZhiYan can provide a materially better outcome.
-
-## Core Value
-
-The currently approved value is engineering-level:
-
-- Clear boundaries between modules.
-- Traceable behavior and safe error handling.
-- Repeatable verification.
-- Incremental adoption of data and intelligent capabilities.
-
-This is not a substitute for a customer value proposition.
-
-## Differentiation
-
-Not yet confirmed.
-
-Differentiation cannot be derived from a reference project or a technology
-stack. It must be based on ZhiYan's chosen domain, user journey, data model, and
-operating model.
-
-## Long-Term Direction
-
-Potential long-term capabilities are recorded as candidates, not commitments:
-
-- Modular business capabilities.
-- Optional plugin extensions with explicit trust boundaries.
-- Provider-independent intelligent services.
-- Auditable data processing and workflow execution.
-- Web or desktop interfaces when an approved user journey requires them.
-
-Each item requires a product requirement and architecture decision before
-implementation.
+Individuals learning programming, AI, mathematics, languages, or another skill
+who need sequencing, progress tracking, and evidence of mastery.
 
 ## Product Principles
 
-1. Confirmed user value before feature construction.
-2. Observable behavior before automation.
-3. Stable module contracts before shared abstractions.
-4. Data protection and least privilege from the first persistent feature.
-5. Small reversible decisions before irreversible platform choices.
+1. Goal-driven rather than content-volume-driven.
+2. Clear prerequisites and stage ordering.
+3. Small executable tasks with completion criteria.
+4. Progress is saved and visible.
+5. Mastery is checked through stage assessments.
+6. Adjustments create versions rather than rewriting history.
+7. AI is optional assistance; the core loop works with deterministic rules.
+
+## First Release Success
+
+- At least 80% of users who submit a valid goal create a path.
+- At least 60% complete the first task.
+- Rule generation returns an executable path immediately under normal service
+  conditions.
+- Core non-external flow succeeds at least 99% in acceptance tests.
+- Learning progress persistence succeeds at least 99.9%.
+- The P0 workflow has automated coverage.
+
+These are MVP targets, not market validation.
+
+## Independence
+
+The reference project remains research input only. ZhiYan continues to own its
+domain language, web design, contracts, and implementation.

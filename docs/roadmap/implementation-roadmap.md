@@ -227,10 +227,12 @@ baselines.
 
 ## Immediate Next Task
 
-Do not begin Phase B implementation until the product owner confirms:
+Phase 3 is implemented for the local product baseline. The next work is
+environment verification and operational readiness:
 
-1. The first user problem.
-2. The primary user.
-3. The first end-to-end workflow.
-4. Whether persistent data and a frontend are required.
-5. Data sensitivity and the first non-functional targets.
+1. Run the full Alembic chain and integration suite against PostgreSQL.
+2. Run representative P95 and concurrent-request tests.
+3. Approve external AI, data-use, retention, and cost controls.
+4. Establish backup, recovery, retention, monitoring, and secret management.
+5. Add a formal accessibility audit and true mobile-device emulation.
+6. Resolve public licensing and attribution.
