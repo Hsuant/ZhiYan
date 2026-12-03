@@ -1,0 +1,1 @@
+"""Knowledge structure bounded context."""
