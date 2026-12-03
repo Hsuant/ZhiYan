@@ -1,14 +1,16 @@
 # ZhiYan Technology Stack
 
-Status: Phase 1 selected stack.
+Status: Phase 2 P0 selected stack.
 
 ## Selection Rules
 
 - Prefer the smallest stack that satisfies confirmed requirements.
 - Prefer stable, typed, well-documented tools with low operational overhead.
 - A package being installed on the workstation is not a reason to select it.
-- No database, cache, frontend, queue, container runtime, or AI SDK is selected
-  without a confirmed use case.
+- PostgreSQL, SQLAlchemy, and Alembic are selected for the confirmed persistent
+  learning domain.
+- Cache, queue, container runtime, and provider SDKs remain unselected without
+  a confirmed use case.
 
 ## Runtime and Language
 
@@ -27,6 +29,13 @@ Status: Phase 1 selected stack.
 - **Compatibility:** compatible with the selected FastAPI and test tooling.
 
 ## Backend
+
+### SQLAlchemy, Alembic, and PostgreSQL
+
+- SQLAlchemy 2.x maps persistence rows separately from domain entities.
+- Alembic is the versioned migration tool.
+- PostgreSQL is the production database.
+- SQLite file databases are test/local-smoke substitutes only.
 
 ### FastAPI
 
@@ -118,13 +127,11 @@ Status: Phase 1 selected stack.
 
 | Technology | Reason deferred | Trigger for reconsideration |
 | --- | --- | --- |
-| PostgreSQL / SQLAlchemy / Alembic | No domain or data model exists. | Confirmed persistent entities, consistency, and query needs. |
 | Redis | No measured cache, queue, or shared-state requirement. | Verified latency, coordination, or background-job need. |
-| React / TypeScript / Vite | No approved user journey or interface. | Confirmed web product and interaction requirements. |
-| Next.js | Server-rendering and routing needs are unconfirmed. | Web architecture decision after product discovery. |
-| Tailwind CSS / shadcn/ui | Visual system is not approved. | Frontend design baseline. |
+| React / TypeScript / Vite | The approved P0 Web workspace does not need a separate build pipeline. | Measured frontend complexity or team workflow need. |
+| Next.js | Server-side rendering and a separate Node runtime are not required. | SEO or deployment requirement after P0. |
 | Gradio | No rapid internal demo requirement. | A time-boxed prototype need with explicit disposal plan. |
-| AI provider SDKs | No approved AI task, privacy policy, or budget. | Confirmed intelligent capability and evaluation plan. |
+| AI provider SDKs | Rule generation satisfies P0; provider privacy and budget remain open. | Approved provider, data policy, and evaluation plan. |
 | Docker | Local Python and CI are sufficient. | Reproducible deployment target or multi-service runtime. |
 | Kubernetes / queues / service mesh | No scale or operational evidence. | Measured operational constraint and accepted ADR. |
 

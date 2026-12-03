@@ -39,17 +39,15 @@ interfaces, or providers are introduced.
 
 ## 6. Authentication and Authorization
 
-Authentication is not implemented in Phase 1.
+Phase 2 implements email/password authentication and opaque sessions.
 
-Before adding it:
-
-- Select an identity model and provider.
-- Define authentication, session, and token lifetimes.
-- Define roles and resource-level permissions.
-- Deny by default.
-- Enforce authorization in application services, not only route handlers or
-  clients.
-- Add audit logging for privileged actions.
+- Passwords use PBKDF2-HMAC-SHA256 with per-password salt.
+- Session tokens are hashed before persistence.
+- Cookies are `HttpOnly`, `SameSite=Lax`, and `Secure` in production.
+- Bearer tokens are supported for REST clients.
+- Protected API routes require a valid non-revoked session.
+- Learning repositories always require the authenticated owner id.
+- Cross-user plan access returns not found.
 
 ## 7. CORS
 
@@ -105,18 +103,21 @@ The current direct dependency inventory is recorded in
 
 ## 13. Security Verification
 
-Phase 1 checks:
+Implemented checks:
 
-- No `.env` tracked by Git ignored rules.
-- No wildcard CORS accepted in production.
+- No `.env` is tracked.
+- Wildcard CORS is rejected.
 - Unknown exceptions return generic messages.
 - Request IDs are returned.
-- No external service is called during readiness.
+- Passwords and session tokens are stored only as hashes.
+- Cross-user plan access is tested.
+- Malformed or revoked authentication returns a safe 401.
+- Readiness checks database schema without exposing connection details.
 
-Future checks:
+Still required before production:
 
-- Dependency audit.
+- Dependency vulnerability scanning in CI.
 - Static application security testing.
-- Authorization test matrix.
-- Upload scanning.
-- Backup restoration exercise.
+- Backup restoration and incident exercises.
+- Production TLS/secret manager verification.
+- Retention and audit log operations.

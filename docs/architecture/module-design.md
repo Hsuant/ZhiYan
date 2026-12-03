@@ -143,6 +143,6 @@ Each module requires:
 
 ## 10. Architecture Checks
 
-Phase 1 includes a test that prevents `core` from importing higher-level
-packages. Future modules must extend this test with import rules for public
-contracts and forbidden cross-module internals.
+Architecture tests prevent `core` from importing higher-level packages, domain
+code from importing frameworks/infrastructure, and modules from importing
+bootstrap or another module's internals.

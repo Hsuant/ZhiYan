@@ -1,6 +1,7 @@
 # ZhiYan Architecture Overview
 
-Status: Phase 1 baseline.
+Status: Phase 3 implemented locally, with production verification limits recorded
+in the Phase 3 completion report.
 
 ## 1. Architectural Goal
 
@@ -13,7 +14,7 @@ boundaries rather than network boundaries.
 
 ## 2. System Context
 
-Phase 1 contains:
+The current system contains:
 
 ```text
 Client or operator
@@ -24,12 +25,20 @@ FastAPI application
   |-- configuration
   |-- logging and request correlation
   |-- error handling
-  `-- extension contracts
+  |-- identity module
+  |-- learning module
+  |-- knowledge module
+  |-- resource module
+  |-- controlled AI module
+  |-- analytics and recommendation read/application services
+  |-- PostgreSQL/SQLAlchemy persistence
+  |-- Alembic migrations
+  `-- server-hosted Web workspace
 ```
 
-There are no active external dependencies. Future databases, identity
-providers, AI services, storage systems, or frontends are added only after
-requirements and ADRs are approved.
+PostgreSQL is the production external dependency. Local deterministic AI and the
+rule planner have no external network dependency. External AI, email, storage,
+and integrations still require approved adapters.
 
 ## 3. Package Responsibilities
 
@@ -43,7 +52,12 @@ requirements and ADRs are approved.
 | `zhiyan.plugins` | Plugin contracts and lifecycle types | `core` |
 | `zhiyan.api` | Process-level routes such as health | `core` and `shared` |
 
-No business modules exist in Phase 1.
+Identity and Learning modules exist. Their internal structures follow the
+module design standard.
+
+Phase 3 also contains Knowledge and Resource bounded contexts. AI integration,
+analytics, and recommendations are implemented as controlled application
+capabilities without granting providers direct database or domain access.
 
 ## 4. Dependency Direction
 
@@ -163,12 +177,14 @@ the diagnostic stack trace.
 
 - `/health/live` reports whether the process is alive.
 - `/health/ready` reports whether required dependencies are ready.
-- Phase 1 readiness has no external dependency.
+- Readiness verifies database connectivity and the migrated P0 schema.
 
 ## 7. Data and State
 
-Phase 1 has no persistent state. Configuration is read at startup. Future state
-must enter through a confirmed data architecture and migration plan.
+Accounts, sessions, learning plans, versions, tasks, progress, assessments,
+adjustments, recommendations, knowledge nodes/relations, resources, AI execution
+records, and domain events are persisted. Startup does not mutate schema.
+Readiness checks the expected tables and reports migration-required when absent.
 
 ## 8. Security Boundary
 
@@ -180,8 +196,9 @@ must enter through a confirmed data architecture and migration plan.
 
 ## 9. Deployment Architecture
 
-One Python process serves the API. Local development uses Uvicorn. Container or
-cloud deployment is deferred until the product's runtime environment is known.
+One Python process serves the REST API and Web workspace. Production requires
+PostgreSQL. Local development defaults to a file-backed SQLite database for
+convenience, while production rejects non-PostgreSQL URLs.
 
 ## 10. Evolution Rules
 
