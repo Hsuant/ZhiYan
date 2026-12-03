@@ -1,12 +1,11 @@
 # ZhiYan Migration Strategy
 
-Status: future policy. No database or migration tool is installed in Phase 1.
+Status: implemented with Alembic revision `0001_initial`.
 
-## 1. Default Tooling
+## 1. Tooling
 
-When SQL persistence is approved, Alembic with SQLAlchemy 2.x is the default
-candidate. Selection remains conditional on the confirmed database and query
-model.
+Alembic with SQLAlchemy 2.x creates the schema from an empty database.
+Application startup never creates or migrates tables.
 
 ## 2. Prohibited Practices
 

@@ -1,12 +1,14 @@
 # ZhiYan Data Architecture
 
-Status: principles only. No database is selected or implemented in Phase 1.
+Status: implemented for Phase 2 P0.
 
-## 1. Why No Schema Yet
+## 1. Selected Architecture
 
-No confirmed domain entities, relationships, query patterns, data volume,
-retention rules, or consistency requirements exist. Creating tables now would
-encode guesses as technical debt.
+PostgreSQL is the production database. SQLAlchemy provides persistence mapping
+and transaction control. Alembic owns versioned migrations. SQLite file
+databases are limited to deterministic tests and local smoke verification.
+
+See [ADR-0005](../architecture/adr/0005-persistence-and-authentication.md).
 
 ## 2. Domain and Persistence Separation
 
@@ -19,18 +21,11 @@ An ORM model must not silently become the domain model or public API.
 
 ## 3. Identity Strategy
 
-When persistence is introduced:
-
-- Every aggregate has one stable primary identity.
-- Externally visible IDs use UUIDs unless a confirmed integration requires
-  another format.
-- Database-specific sequence IDs may be used internally only if they never
-  leak into public contracts.
-- Human-readable numbers, slugs, and business codes are separate fields.
-- IDs are immutable.
-
-The concrete UUID strategy and database type require an ADR with the first
-persistent module.
+- Every aggregate has one stable UUID primary identity.
+- Public API and domain IDs are the same immutable UUIDs.
+- No database sequence ID leaks into public contracts.
+- Human-readable titles are separate from identity.
+- The UUID/database decision is recorded in ADR-0005.
 
 ## 4. Common Temporal Fields
 
@@ -84,7 +79,7 @@ need their own occurred-at timestamp.
 
 ## 9. Backup and Recovery
 
-Backup and recovery targets are unconfirmed. Before production persistence:
+Backup and recovery operations are not yet configured. Before production:
 
 - Define RPO and RTO.
 - Define backup frequency and retention.
@@ -92,7 +87,7 @@ Backup and recovery targets are unconfirmed. Before production persistence:
 - Protect backups with access control and encryption.
 - Document ownership and incident procedures.
 
-## 10. Future Migration Principles
+## 10. Migration Principles
 
 - Schema changes use versioned migrations.
 - Migration history is immutable after release.
@@ -102,12 +97,11 @@ Backup and recovery targets are unconfirmed. Before production persistence:
   differ.
 - Every migration is tested against representative data.
 
-## 11. Data Decision Triggers
+## 11. Completed Decision Triggers
 
-Create a data architecture ADR when:
+The first aggregate and database engine decisions are complete. Create a new
+ADR when:
 
-- The first aggregate is confirmed.
-- A database engine is selected.
 - Multi-tenancy is introduced.
 - Search, analytics, or event storage is introduced.
 - Personal, financial, health, or regulated data is collected.
